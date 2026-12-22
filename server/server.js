@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import verifyRoutes from './routes/verify.js';
 import healthRoutes from './routes/health.js';
+import analyticsRoutes from './routes/analytics.js';
 
 dotenv.config();
 
@@ -30,6 +31,7 @@ app.use(express.json({ limit: '5mb' }));
 // Routes
 app.use('/api', healthRoutes);
 app.use('/api', verifyRoutes);
+app.use('/api', analyticsRoutes);
 
 // Root informative endpoint
 app.get('/', (req, res) => {
